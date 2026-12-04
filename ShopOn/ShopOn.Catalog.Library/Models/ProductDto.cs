@@ -1,6 +1,6 @@
-﻿using ShopOn.Catalog.Library.Entities;
-using ShopOn.Library.Models;
+﻿using ShopOn.Library.Models;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 namespace ShopOn.Catalog.Library.Models;
 
@@ -17,8 +17,9 @@ public class ProductDto : BaseModel
     public string Image { get; set; }
 
     [Required]
-    public string CategoryId { get; set; }
+    public int CategoryId { get; set; }
 
+    [JsonIgnore]
     public CategoryDto Category { get; set; }
 
     [Range(0, double.MaxValue, ErrorMessage = "Price must be non-negative.")]

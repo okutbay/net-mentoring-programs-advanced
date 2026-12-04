@@ -73,7 +73,7 @@ Content-Type: application/json
   "Image":"xxx333.png",
   "CategoryId":2,
   "Price":213.45,
-  "Amount":150
+  "Amount":160
 }
 
 ### GET products

@@ -4,6 +4,8 @@ using ShopOn.Library.Providers;
 using ShopOn.Library.Providers.Interfaces;
 using ShopOn.Catalog.Service.Extensions;
 using ShopOn.Catalog.Service.Middleware;
+using ShopOn.Library.Messaging.Interfaces;
+using ShopOn.Library.Messaging;
 
 namespace ShopOn.Catalog.Service;
 
@@ -41,9 +43,10 @@ public class Program
             // End adding Custom service registrations
 
             builder.Services.AddAutoMapper(cfg => { cfg.AddProfile<MappingProfile>(); });
+            builder.Services.AddSingleton<IBus, RabbitMQBus>();
 
             builder.Services.AddScoped<IGuidProvider, GuidProvider>();
-
+            
             builder.Services.AddTransient<ErrorHandling>();
 
             var app = builder.Build();

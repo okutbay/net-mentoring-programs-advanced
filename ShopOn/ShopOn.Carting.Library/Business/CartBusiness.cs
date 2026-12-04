@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
 using MongoDB.Bson;
 using ShopOn.Carting.Library.Business.Interfaces;
-using ShopOn.Library.Constants;
+using ShopOn.Carting.Library.Constants;
 using ShopOn.Library.Data.Interfaces;
 using ShopOn.Carting.Library.Entities;
 using ShopOn.Library.Exceptions;

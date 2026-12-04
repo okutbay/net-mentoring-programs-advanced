@@ -5,12 +5,15 @@ using ShopOn.Catalog.Library.Entities;
 using ShopOn.Library.Exceptions;
 using ShopOn.Catalog.Library.Models;
 using ShopOn.Library.Providers.Interfaces;
+using ShopOn.Library.Messaging.Interfaces;
+using ShopOn.Catalog.Library.Constants;
 
 namespace ShopOn.Catalog.Library.Business;
 
 public class CatalogBusiness(IRepository<Category> repository,
     IRepository<Product> repositoryProduct,
     IGuidProvider guidProvider,
+    IBus bus,
     IMapper mapper) : ICatalogBusiness
 {
     // Category
@@ -124,7 +127,7 @@ public class CatalogBusiness(IRepository<Category> repository,
     public async Task AddProduct(ProductDto productToAdd, CancellationToken token = default)
     {
         // Validate category exists
-        var category = await repository.Get(x => x.ExtGuid == productToAdd.CategoryId, token: token);
+        var category = await repository.Get(x => x.Id == productToAdd.CategoryId, token: token);
         if (category == null)
             throw new EntityNotFoundException($"Category ({productToAdd.CategoryId}) is not found");
 
@@ -145,6 +148,8 @@ public class CatalogBusiness(IRepository<Category> repository,
 
         Product dbProduct = mapper.Map<Product>(productDto);
         
+        var priceUpdated = dbProduct.Price != productToUpdate.Price;
+
         dbProduct.Name = productToUpdate.Name;
         dbProduct.Description = productToUpdate.Description;
         dbProduct.Image = productToUpdate.Image;
@@ -153,6 +158,12 @@ public class CatalogBusiness(IRepository<Category> repository,
 
         repositoryProduct.Update(dbProduct);
         await repositoryProduct.SaveChanges(token);
+
+        if (priceUpdated)
+        {
+            var message = $"{productToUpdate.ExtGuid}|{productToUpdate.Price}";
+            await bus.SendNotificationAsync(message, Common.QueueName.CatalogItemChangeNotification, token);
+        }
     }
 
     public async Task RemoveProduct(string productId, CancellationToken token = default)
