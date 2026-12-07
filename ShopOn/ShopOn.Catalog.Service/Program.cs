@@ -49,6 +49,15 @@ public class Program
             
             builder.Services.AddTransient<ErrorHandling>();
 
+            // Add authentication and authorization
+            builder.Services.AddAuthentication()
+                .AddJwtBearer(options =>
+                {
+                    options.Authority = "https://localhost:5001";
+                    options.TokenValidationParameters.ValidateAudience = false;
+                });
+            builder.Services.AddAuthorization();
+
             var app = builder.Build();
 
             app.UseMiddleware<Logging>();
@@ -66,6 +75,7 @@ public class Program
 
             app.MapCategoriesEndpoints();
             app.MapProductsEndpoints();
+            app.MapIdentityEndpoints();
 
             // End endpoints
 

@@ -1,5 +1,6 @@
 ﻿using ShopOn.Catalog.Library.Business.Interfaces;
 using ShopOn.Catalog.Library.Models;
+using System.Security.Claims;
 
 namespace ShopOn.Catalog.Service.Extensions;
 
@@ -86,5 +87,11 @@ internal static partial class EndpointRegistrationExtensions
                 await catalogBusiness.RemoveProduct(productid, token);
                 return Results.Ok(productid);
             });
+    }
+
+    public static void MapIdentityEndpoints(this WebApplication app)
+    {
+        // GET /identity
+        app.MapGet("identity", (ClaimsPrincipal user) => user.Claims.Select(c => new { c.Type, c.Value })).RequireAuthorization();
     }
 }
