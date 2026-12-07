@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.13.35931.197
+# Visual Studio Version 18
+VisualStudioVersion = 18.12.12412.261 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShopOn.Library", "ShopOn.Library\ShopOn.Library.csproj", "{7C69D0D1-DA10-4002-8BB7-7E03F0C0A4C1}"
 EndProject
@@ -28,6 +28,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShopOn.Carting.WorkerService.CatalogItemChangeNotificationConsumer", "ShopOn.Carting.WorkerService.CatalogItemChangeNotificationConsumer\ShopOn.Carting.WorkerService.CatalogItemChangeNotificationConsumer.csproj", "{B2007CAA-7F2B-44D1-8B8A-3B86CC145A02}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IdentityServer", "IdentityServer\IdentityServer.csproj", "{33B341C1-91A6-4B30-8667-4A1DDCBB731F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IdentityServer.Client", "IdentityServer.Client\IdentityServer.Client.csproj", "{19B99BBA-C181-4853-BB88-548A05B1F1FD}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -77,6 +79,10 @@ Global
 		{33B341C1-91A6-4B30-8667-4A1DDCBB731F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{33B341C1-91A6-4B30-8667-4A1DDCBB731F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{33B341C1-91A6-4B30-8667-4A1DDCBB731F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{19B99BBA-C181-4853-BB88-548A05B1F1FD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{19B99BBA-C181-4853-BB88-548A05B1F1FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{19B99BBA-C181-4853-BB88-548A05B1F1FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{19B99BBA-C181-4853-BB88-548A05B1F1FD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -92,6 +98,7 @@ Global
 		{9450E01A-A161-9FC7-7674-D691DCD44571} = {85C1C417-AC0A-412B-A2D9-8667B94BC343}
 		{B2007CAA-7F2B-44D1-8B8A-3B86CC145A02} = {21F4EF0F-9B2A-491A-A746-3E252CDF8249}
 		{33B341C1-91A6-4B30-8667-4A1DDCBB731F} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{19B99BBA-C181-4853-BB88-548A05B1F1FD} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {D0422E80-A3F5-47BC-BBD3-C4C1EB923A47}
