@@ -13,7 +13,8 @@ namespace IdentityServer
         public static IEnumerable<ApiScope> ApiScopes =>
             new ApiScope[]
                 {
-                    new ApiScope(name: "api1", displayName: "My API")
+                    new ApiScope(name: "shopon.catalog.service", displayName: "ShopOn Catalog Service"),
+                    new ApiScope(name: "shopon.carting.service", displayName: "ShopOn Carting Service")
                 };
 
         public static IEnumerable<Client> Clients =>
@@ -33,7 +34,7 @@ namespace IdentityServer
                         },
 
                         // scopes that client has access to
-                        AllowedScopes = { "api1" }
+                        AllowedScopes = { "shopon.catalog.service", "shopon.carting.service" }
                     }
                 };
     }
