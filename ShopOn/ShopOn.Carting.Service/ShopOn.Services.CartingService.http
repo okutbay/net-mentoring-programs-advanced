@@ -1,0 +1,106 @@
+@ShopOn.Services.CartingService_HostAddress = https://localhost:7144
+@IdentityServer_HostAddress = https://localhost:5001
+
+### Obtain a Manager access token
+# @name managerToken
+POST {{IdentityServer_HostAddress}}/connect/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&client_id=client&client_secret=secret&username=manager&password=manager-password&scope=shopon.catalog.service%20shopon.carting.service%20offline_access
+
+### Obtain a Store customer access token
+# @name customerToken
+POST {{IdentityServer_HostAddress}}/connect/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&client_id=client&client_secret=secret&username=customer&password=customer-password&scope=shopon.catalog.service%20shopon.carting.service%20offline_access
+
+### Refresh the Manager access token (rotates the refresh token)
+# @name refreshManagerToken
+POST {{IdentityServer_HostAddress}}/connect/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=refresh_token&client_id=client&client_secret=secret&refresh_token={{managerToken.response.body.$.refresh_token}}
+
+### Check the current identity and role in Carting
+GET {{ShopOn.Services.CartingService_HostAddress}}/identity
+Authorization: Bearer {{managerToken.response.body.$.access_token}}
+Accept: application/json
+
+### Check the same identity endpoint as Store customer
+GET {{ShopOn.Services.CartingService_HostAddress}}/identity
+Authorization: Bearer {{customerToken.response.body.$.access_token}}
+Accept: application/json
+
+### POST cart 1 cartitem (both roles may access)
+POST {{ShopOn.Services.CartingService_HostAddress}}/cartitems
+Authorization: Bearer {{managerToken.response.body.$.access_token}}
+Accept: */*
+Content-Type: application/json
+
+{
+  "CartId":"257A05F7-467E-4472-AD02-C427869A3796",
+  "ProductId":1,
+  "Name":"Test Item 1",
+  "Image":"x.png",
+  "Price":213.45,
+  "Quantity":5
+}
+
+### POST cart 2 new cartitem (Store customer)
+POST {{ShopOn.Services.CartingService_HostAddress}}/cartitems
+Authorization: Bearer {{customerToken.response.body.$.access_token}}
+Accept: */*
+Content-Type: application/json
+
+{
+  "ExtGuid":"C64F3308-E716-4FC6-B6A8-27B02466EFF5",
+  "CartId":"7399284F-C4B9-4E73-ADA6-6F069221D0EE",
+  "ProductId":8,
+  "Name":"Test Item 2",
+  "Image":"x.png",
+  "Price":213.45,
+  "Quantity":5
+}
+
+### POST cart 2 existing cartitem (both roles may access)
+POST {{ShopOn.Services.CartingService_HostAddress}}/cartitems
+Authorization: Bearer {{managerToken.response.body.$.access_token}}
+Accept: */*
+Content-Type: application/json
+
+{
+  "Id":"6b07837bee2f36b581d38532",
+  "ExtGuid":"C64F3308-E716-4FC6-B6A8-27B02466EFF5",
+  "CartId":"7399284F-C4B9-4E73-ADA6-6F069221D0EE",
+  "ProductId":8,
+  "Name":"Test Item 2",
+  "Image":"x.png",
+  "Price":213.45,
+  "Quantity":15
+}
+
+### GET cart1 items (Manager)
+GET {{ShopOn.Services.CartingService_HostAddress}}/cartitems/257A05F7-467E-4472-AD02-C427869A3796
+Authorization: Bearer {{managerToken.response.body.$.access_token}}
+Accept: application/json
+
+### GET cart2 items (Store customer)
+GET {{ShopOn.Services.CartingService_HostAddress}}/cartitems/7399284F-C4B9-4E73-ADA6-6F069221D0EE
+Authorization: Bearer {{customerToken.response.body.$.access_token}}
+Accept: application/json
+
+### GET cart2 item (either role)
+GET {{ShopOn.Services.CartingService_HostAddress}}/cartitems/7399284F-C4B9-4E73-ADA6-6F069221D0EE/b696fa59-e4b7-4778-a107-1e30441fc6a4
+Authorization: Bearer {{customerToken.response.body.$.access_token}}
+Accept: application/json
+
+### GET not existed (either role)
+GET {{ShopOn.Services.CartingService_HostAddress}}/cartitems/b696fa59-e4b7-4778-a107-1e30441fc6a4/7399284F-C4B9-4E73-ADA6-6F069221D0EE
+Authorization: Bearer {{customerToken.response.body.$.access_token}}
+Accept: application/json
+
+### DELETE cart item (both roles may access)
+DELETE {{ShopOn.Services.CartingService_HostAddress}}/cartitems/257A05F7-467E-4472-AD02-C427869A3796/7a35ace3-f2f2-4023-9e13-597b5668003f/
+Authorization: Bearer {{managerToken.response.body.$.access_token}}
+Accept: application/json

@@ -1,0 +1,120 @@
+@ShopOn.Services.CatalogService_HostAddress = https://localhost:6001
+@IdentityServer_HostAddress = https://localhost:5001
+
+### Obtain a Manager access token for catalog writes and both APIs
+# @name managerToken
+POST {{IdentityServer_HostAddress}}/connect/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&client_id=client&client_secret=secret&username=manager&password=manager-password&scope=shopon.catalog.service%20shopon.carting.service%20offline_access
+
+### Obtain a Store customer access token for catalog reads and cart access
+# @name customerToken
+POST {{IdentityServer_HostAddress}}/connect/token
+Content-Type: application/x-www-form-urlencoded
+
+ grant_type=password&client_id=client&client_secret=secret&username=customer&password=customer-password&scope=shopon.catalog.service%20shopon.carting.service%20offline_access
+
+### Refresh the Manager access token (rotates the refresh token)
+# @name refreshManagerToken
+POST {{IdentityServer_HostAddress}}/connect/token
+Content-Type: application/x-www-form-urlencoded
+
+ grant_type=refresh_token&client_id=client&client_secret=secret&refresh_token={{managerToken.response.body.$.refresh_token}}
+
+#######################################################################################################
+### Categories
+
+### POST category (Manager only)
+POST {{ShopOn.Services.CatalogService_HostAddress}}/categories
+Authorization: Bearer {{managerToken.response.body.$.access_token}}
+Accept: */*
+Content-Type: application/json
+
+{
+  "Name":"Test Item 1",
+  "Image":"x.png"
+}
+
+### PUT category (Manager only)
+PUT {{ShopOn.Services.CatalogService_HostAddress}}/categories
+Authorization: Bearer {{managerToken.response.body.$.access_token}}
+Accept: */*
+Content-Type: application/json
+
+{
+  "ExtGuid":"1ecb94de-781c-471c-97d9-459b4c0628b2",
+  "Name":"Test Item 1",
+  "Image":"xx33.png"
+}
+
+### GET categories (either role)
+GET {{ShopOn.Services.CatalogService_HostAddress}}/categories/
+Authorization: Bearer {{customerToken.response.body.$.access_token}}
+Accept: application/json
+
+### GET category with child (either role)
+GET {{ShopOn.Services.CatalogService_HostAddress}}/categories/1ECB94DE-781C-471C-97D9-459B4C0628B2/
+Authorization: Bearer {{customerToken.response.body.$.access_token}}
+Accept: application/json
+
+### GET category with no child (either role)
+GET {{ShopOn.Services.CatalogService_HostAddress}}/categories/C9B81263-ADDB-4C8A-9C9A-BD3F8335AFB7/
+Authorization: Bearer {{customerToken.response.body.$.access_token}}
+Accept: application/json
+
+### DELETE category (Manager only)
+DELETE {{ShopOn.Services.CatalogService_HostAddress}}/categories/296B0677-7143-4CBC-949A-321EF8C56238/
+Authorization: Bearer {{managerToken.response.body.$.access_token}}
+Accept: application/json
+
+#######################################################################################################
+### Products
+
+### POST product (Manager only)
+POST {{ShopOn.Services.CatalogService_HostAddress}}/products
+Authorization: Bearer {{managerToken.response.body.$.access_token}}
+Accept: */*
+Content-Type: application/json
+
+{
+  "Name":"Test Item 1",
+  "Description":"Test Item 1 Description",
+  "Image":"x.png",
+  "CategoryId":1,
+  "Price":213.45,
+  "Amount":150
+}
+
+### PUT product (Manager only)
+PUT {{ShopOn.Services.CatalogService_HostAddress}}/products
+Authorization: Bearer {{managerToken.response.body.$.access_token}}
+Accept: */*
+Content-Type: application/json
+
+{
+  "ExtGuid":"7252ef36-e870-4b59-848b-d527ba9ef007",
+  "Name":"Test Item 3",
+  "Description":"Test Item 3 Description",
+  "Image":"xxx333.png",
+  "CategoryId":2,
+  "Price":213.45,
+  "Amount":160
+}
+
+### GET products (either role)
+GET {{ShopOn.Services.CatalogService_HostAddress}}/products/
+Authorization: Bearer {{customerToken.response.body.$.access_token}}
+Accept: application/json
+
+### GET product (either role)
+GET {{ShopOn.Services.CatalogService_HostAddress}}/products/fdb30d44-4cb7-42b4-8f66-dddda7ad1047/
+Authorization: Bearer {{customerToken.response.body.$.access_token}}
+Accept: application/json
+
+### DELETE product (Manager only)
+DELETE {{ShopOn.Services.CatalogService_HostAddress}}/products/7cd09202-1679-47e1-8a26-500afa3cef05/
+Authorization: Bearer {{managerToken.response.body.$.access_token}}
+Accept: application/json
+
+#######################################################################################################
