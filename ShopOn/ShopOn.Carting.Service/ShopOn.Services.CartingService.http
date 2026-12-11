@@ -1,4 +1,4 @@
-@ShopOn.Services.CartingService_HostAddress = http://localhost:5133
+@ShopOn.Services.CartingService_HostAddress = https://localhost:7144
 @IdentityServer_HostAddress = https://localhost:5001
 
 ### Obtain a Manager access token

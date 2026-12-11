@@ -1,4 +1,4 @@
-@ShopOn.Services.CatalogService_HostAddress = http://localhost:5023
+@ShopOn.Services.CatalogService_HostAddress = https://localhost:6001
 @IdentityServer_HostAddress = https://localhost:5001
 
 ### Obtain a Manager access token for catalog writes and both APIs

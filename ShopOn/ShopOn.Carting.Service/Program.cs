@@ -44,14 +44,29 @@ public class Program
 
             builder.Services.AddTransient<ErrorHandling>();
 
+            var identityServerAuthority = builder.Configuration["IdentityServer:Authority"];
+            if (string.IsNullOrWhiteSpace(identityServerAuthority))
+            {
+                throw new InvalidOperationException("IdentityServer:Authority must be configured.");
+            }
+
             builder.Services.AddAuthentication(Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults.AuthenticationScheme)
                 .AddJwtBearer(options =>
                 {
-                    options.Authority = "https://localhost:5001";
+                    options.Authority = identityServerAuthority;
                     options.Audience = "shopon.carting.service";
                     options.MapInboundClaims = false;
                     options.TokenValidationParameters.RoleClaimType = "role";
                     options.TokenValidationParameters.NameClaimType = "name";
+                    options.Events ??= new Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerEvents();
+                    options.Events.OnAuthenticationFailed = context =>
+                    {
+                        var logger = context.HttpContext.RequestServices
+                            .GetRequiredService<ILoggerFactory>()
+                            .CreateLogger("JwtBearer");
+                        logger.LogWarning(context.Exception, "JWT authentication failed.");
+                        return Task.CompletedTask;
+                    };
                 });
             builder.Services.AddAuthorization(options =>
             {
