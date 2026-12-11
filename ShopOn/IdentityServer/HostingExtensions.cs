@@ -49,7 +49,10 @@ namespace IdentityServer
             _ = builder.Services.AddIdentityServer()
                 .AddInMemoryIdentityResources(Config.IdentityResources)
                 .AddInMemoryApiScopes(Config.ApiScopes)
+                .AddInMemoryApiResources(Config.ApiResources)
                 .AddInMemoryClients(Config.Clients)
+                .AddResourceOwnerValidator<DemoResourceOwnerPasswordValidator>()
+                .AddProfileService<DemoProfileService>()
                 .AddLicenseSummary();
 
             // add `.PersistKeysTo…()` and `.ProtectKeysWith…()` calls

@@ -8,7 +8,12 @@ internal static partial class EndpointRegistrationExtensions
 {
     public static void MapCartItemsEndpoints(this WebApplication app)
     {
-        var cartItemsGroup = app.MapGroup("cartitems").WithTags("CartItems");
+        app.MapGet("identity", (System.Security.Claims.ClaimsPrincipal user) =>
+                user.Claims.Select(claim => new { claim.Type, claim.Value }))
+            .RequireAuthorization("CartAccess");
+
+        var cartItemsGroup = app.MapGroup("cartitems").WithTags("CartItems")
+            .RequireAuthorization("CartAccess");
 
         // GET /cartitems/{cartid} gets items of the cart
         cartItemsGroup.MapGet("/{cartid}",

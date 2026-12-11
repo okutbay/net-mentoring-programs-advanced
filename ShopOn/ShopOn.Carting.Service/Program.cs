@@ -44,6 +44,22 @@ public class Program
 
             builder.Services.AddTransient<ErrorHandling>();
 
+            builder.Services.AddAuthentication(Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults.AuthenticationScheme)
+                .AddJwtBearer(options =>
+                {
+                    options.Authority = "https://localhost:5001";
+                    options.Audience = "shopon.carting.service";
+                    options.MapInboundClaims = false;
+                    options.TokenValidationParameters.RoleClaimType = "role";
+                    options.TokenValidationParameters.NameClaimType = "name";
+                });
+            builder.Services.AddAuthorization(options =>
+            {
+                options.AddPolicy("CartAccess", policy => policy
+                    .RequireAuthenticatedUser()
+                    .RequireRole("Manager", "Store customer"));
+            });
+
             var app = builder.Build();
 
             app.UseMiddleware<Logging>();
@@ -56,6 +72,9 @@ public class Program
             }
 
             app.UseHttpsRedirection();
+            app.UseAuthentication();
+            app.UseMiddleware<IdentityTokenLogging>();
+            app.UseAuthorization();
 
             // Start endpoints
 

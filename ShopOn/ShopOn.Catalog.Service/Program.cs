@@ -49,14 +49,34 @@ public class Program
             
             builder.Services.AddTransient<ErrorHandling>();
 
-            // Add authentication and authorization
-            builder.Services.AddAuthentication()
+            builder.Services.AddAuthentication(Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults.AuthenticationScheme)
                 .AddJwtBearer(options =>
                 {
                     options.Authority = "https://localhost:5001";
-                    options.TokenValidationParameters.ValidateAudience = false;
+                    options.Audience = "shopon.catalog.service";
+                    options.MapInboundClaims = false;
+                    options.TokenValidationParameters.RoleClaimType = "role";
+                    options.TokenValidationParameters.NameClaimType = "name";
                 });
-            builder.Services.AddAuthorization();
+            builder.Services.AddAuthorization(options =>
+            {
+                options.AddPolicy("CatalogRead", policy => policy
+                    .RequireAuthenticatedUser()
+                    .RequireRole("Manager", "Store customer")
+                    .RequireClaim("permission", "Read"));
+                options.AddPolicy("CatalogCreate", policy => policy
+                    .RequireAuthenticatedUser()
+                    .RequireRole("Manager")
+                    .RequireClaim("permission", "Create"));
+                options.AddPolicy("CatalogUpdate", policy => policy
+                    .RequireAuthenticatedUser()
+                    .RequireRole("Manager")
+                    .RequireClaim("permission", "Update"));
+                options.AddPolicy("CatalogDelete", policy => policy
+                    .RequireAuthenticatedUser()
+                    .RequireRole("Manager")
+                    .RequireClaim("permission", "Delete"));
+            });
 
             var app = builder.Build();
 
@@ -70,6 +90,8 @@ public class Program
             }
 
             app.UseHttpsRedirection();
+            app.UseAuthentication();
+            app.UseAuthorization();
 
             // Start endpoints
 

@@ -14,13 +14,13 @@ internal static partial class EndpointRegistrationExtensions
         categoriesGroup.MapGet("",
             async (ICatalogBusiness catalogBusiness, CancellationToken token) =>
                 await catalogBusiness.GetCategories(token)
-        );
+        ).RequireAuthorization("CatalogRead");
 
         // GET /categories/{categoryid}
         categoriesGroup.MapGet("/{categoryid}",
             async (string categoryid, ICatalogBusiness catalogBusiness, CancellationToken token) =>
                 await catalogBusiness.GetCategory(categoryid, token)
-        );
+        ).RequireAuthorization("CatalogRead");
 
         // POST New Category
         categoriesGroup.MapPost("",
@@ -28,7 +28,7 @@ internal static partial class EndpointRegistrationExtensions
             {
                 await catalogBusiness.AddCategory(categoryDto, token);
                 return Results.Created($"/categories/{categoryDto.ExtGuid}", categoryDto);
-            }).ExcludeFromDescription();
+            }).RequireAuthorization("CatalogCreate").ExcludeFromDescription();
 
         // PUT Update Category
         categoriesGroup.MapPut("",
@@ -36,7 +36,7 @@ internal static partial class EndpointRegistrationExtensions
             {
                 await catalogBusiness.UpdateCategory(categoryDto, token);
                 return Results.Ok($"/categories/{categoryDto.ExtGuid}");
-            }).ExcludeFromDescription();
+            }).RequireAuthorization("CatalogUpdate").ExcludeFromDescription();
 
 
         // DELETE /categories/{id} deletes a category
@@ -45,7 +45,7 @@ internal static partial class EndpointRegistrationExtensions
             {
                 await catalogBusiness.RemoveCategory(categoryid, token);
                 return Results.Ok(categoryid);
-            });
+            }).RequireAuthorization("CatalogDelete");
     }
 
     public static void MapProductsEndpoints(this WebApplication app)
@@ -56,13 +56,13 @@ internal static partial class EndpointRegistrationExtensions
         productsGroup.MapGet("",
             async (ICatalogBusiness catalogBusiness, CancellationToken token) =>
                 await catalogBusiness.GetProducts(token)
-        );
+        ).RequireAuthorization("CatalogRead");
 
         // GET /products/{productid}
         productsGroup.MapGet("/{productid}",
             async (string productid, ICatalogBusiness catalogBusiness, CancellationToken token) =>
                 await catalogBusiness.GetProduct(productid, token)
-        );
+        ).RequireAuthorization("CatalogRead");
 
         // POST New Product
         productsGroup.MapPost("",
@@ -70,7 +70,7 @@ internal static partial class EndpointRegistrationExtensions
             {
                 await catalogBusiness.AddProduct(productDto, token);
                 return Results.Created($"/products/{productDto.ExtGuid}", productDto);
-            }).ExcludeFromDescription();
+            }).RequireAuthorization("CatalogCreate").ExcludeFromDescription();
 
         // PUT Update Product
         productsGroup.MapPut("",
@@ -78,7 +78,7 @@ internal static partial class EndpointRegistrationExtensions
             {
                 await catalogBusiness.UpdateProduct(productDto, token);
                 return Results.Ok($"/products/{productDto.ExtGuid}");
-            }).ExcludeFromDescription();
+            }).RequireAuthorization("CatalogUpdate").ExcludeFromDescription();
 
         // DELETE /products/{id} deletes a Product
         productsGroup.MapDelete("/{productid}",
@@ -86,12 +86,13 @@ internal static partial class EndpointRegistrationExtensions
             {
                 await catalogBusiness.RemoveProduct(productid, token);
                 return Results.Ok(productid);
-            });
+            }).RequireAuthorization("CatalogDelete");
     }
 
     public static void MapIdentityEndpoints(this WebApplication app)
     {
         // GET /identity
-        app.MapGet("identity", (ClaimsPrincipal user) => user.Claims.Select(c => new { c.Type, c.Value })).RequireAuthorization();
+        app.MapGet("identity", (ClaimsPrincipal user) => user.Claims.Select(c => new { c.Type, c.Value }))
+            .RequireAuthorization("CatalogRead");
     }
 }
