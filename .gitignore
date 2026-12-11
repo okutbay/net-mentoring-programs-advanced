@@ -426,3 +426,4 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+/ShopOn/IdentityServer/keys/is-signing-key-7CAAA1991A42E8D678B4DF05BB2E72D1.json
