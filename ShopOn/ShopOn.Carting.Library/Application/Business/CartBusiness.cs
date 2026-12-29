@@ -1,15 +1,15 @@
-﻿using AutoMapper;
+using AutoMapper;
 using MongoDB.Bson;
-using ShopOn.Carting.Library.Business.Interfaces;
-using ShopOn.Carting.Library.Constants;
 using ShopOn.Library.Data.Interfaces;
-using ShopOn.Carting.Library.Entities;
 using ShopOn.Library.Exceptions;
-using ShopOn.Carting.Library.Models;
 using ShopOn.Library.Providers.Interfaces;
 using System.ComponentModel.DataAnnotations;
+using ShopOn.Carting.Domain.Entities;
+using ShopOn.Carting.Application.Models;
+using ShopOn.Carting.Application.Business.Interfaces;
+using ShopOn.Carting.Application.Constants;
 
-namespace ShopOn.Carting.Library.Business;
+namespace ShopOn.Carting.Application.Business;
 
 public class CartBusiness(IRepository<CartItem> repository,
     IGuidProvider guidProvider,

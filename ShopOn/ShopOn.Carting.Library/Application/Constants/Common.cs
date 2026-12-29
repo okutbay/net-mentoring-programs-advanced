@@ -1,4 +1,4 @@
-﻿namespace ShopOn.Carting.Library.Constants;
+namespace ShopOn.Carting.Application.Constants;
 
 public static class Common
 {

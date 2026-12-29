@@ -25,7 +25,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\ShopOn.Carting.Library\ShopOn.Carting.Library.csproj" />
+		<ProjectReference Include="..\ShopOn.Carting.Library\ShopOn.Carting.csproj" />
 		<ProjectReference Include="..\ShopOn.Carting.Service\ShopOn.Carting.Service.csproj" />
 		<ProjectReference Include="..\ShopOn.Library\ShopOn.Library.csproj" />
 	</ItemGroup>

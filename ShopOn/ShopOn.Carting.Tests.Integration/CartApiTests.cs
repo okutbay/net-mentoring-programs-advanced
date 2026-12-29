@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -7,14 +7,14 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using MongoDB.Driver;
 using ShopOn.Carting.IntegrationTests.Helpers;
-using ShopOn.Carting.Library.Entities;
-using ShopOn.Carting.Library.Models;
 using System.Net;
 using System.Security.Claims;
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using Microsoft.Extensions.Options;
+using ShopOn.Carting.Domain.Entities;
+using ShopOn.Carting.Application.Models;
 
 namespace ShopOn.Carting.Tests.Integration;
 

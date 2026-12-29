@@ -1,9 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-using ShopOn.Carting.Library.Business;
-using ShopOn.Carting.Library.Business.Interfaces;
-using ShopOn.Carting.Library.Data;
-using ShopOn.Carting.Library.Entities;
+
+using ShopOn.Carting.Application.Business;
+using ShopOn.Carting.Application.Business.Interfaces;
+using ShopOn.Carting.Domain.Entities;
+using ShopOn.Carting.Infrastructure.Data;
 using ShopOn.Library.Data;
 using ShopOn.Library.Data.Interfaces;
 using ShopOn.Library.Settings;

@@ -1,9 +1,10 @@
 using MongoDB.Bson;
-using ShopOn.Library.Exceptions;
-using ShopOn.Carting.Library.Models;
-using ShopOn.Library.Extensions;
 
-namespace ShopOn.Carting.Library.Entities;
+using ShopOn.Library.Exceptions;
+using ShopOn.Library.Extensions;
+using ShopOn.Carting.Application.Models;
+
+namespace ShopOn.Carting.Domain.Entities;
 public class Cart
 {
     public string CartId { get; set; }

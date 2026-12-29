@@ -1,7 +1,9 @@
 using System.Text;
+
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
-using ShopOn.Carting.Library.Constants;
+
+using ShopOn.Carting.Application.Constants;
 
 namespace ShopOn.Carting.WorkerService.CatalogItemChangeNotificationConsumer;
 

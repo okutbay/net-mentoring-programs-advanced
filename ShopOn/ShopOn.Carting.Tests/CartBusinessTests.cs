@@ -1,9 +1,9 @@
-﻿using AutoMapper;
+using AutoMapper;
 using MongoDB.Bson;
 using Moq;
-using ShopOn.Carting.Library.Business;
-using ShopOn.Carting.Library.Entities;
-using ShopOn.Carting.Library.Models;
+using ShopOn.Carting.Application.Business;
+using ShopOn.Carting.Application.Models;
+using ShopOn.Carting.Domain.Entities;
 using ShopOn.Carting.Tests.Providers;
 using ShopOn.Library.Data.Interfaces;
 using ShopOn.Library.Providers.Interfaces;

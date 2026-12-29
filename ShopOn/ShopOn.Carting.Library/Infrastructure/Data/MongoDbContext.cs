@@ -1,8 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore;
-using MongoDB.EntityFrameworkCore.Extensions;
-using ShopOn.Carting.Library.Entities;
+using Microsoft.EntityFrameworkCore;
 
-namespace ShopOn.Carting.Library.Data;
+using MongoDB.EntityFrameworkCore.Extensions;
+
+using ShopOn.Carting.Domain.Entities;
+
+namespace ShopOn.Carting.Infrastructure.Data;
 
 public class MongoDbContext : DbContext
 {

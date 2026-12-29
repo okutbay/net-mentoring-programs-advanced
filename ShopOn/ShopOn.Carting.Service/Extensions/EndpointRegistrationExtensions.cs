@@ -1,6 +1,6 @@
-﻿using ShopOn.Carting.Library.Business.Interfaces;
 using ShopOn.Library.Exceptions;
-using ShopOn.Carting.Library.Models;
+using ShopOn.Carting.Application.Models;
+using ShopOn.Carting.Application.Business.Interfaces;
 
 namespace ShopOn.Carting.Service.Extensions;
 

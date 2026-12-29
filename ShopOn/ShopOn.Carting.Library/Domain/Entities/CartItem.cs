@@ -1,7 +1,8 @@
-﻿using ShopOn.Library.Entities;
+using ShopOn.Library.Entities;
+
 using System.ComponentModel.DataAnnotations;
 
-namespace ShopOn.Carting.Library.Entities;
+namespace ShopOn.Carting.Domain.Entities;
 
 public class CartItem : BaseMongoDbEntity
 {

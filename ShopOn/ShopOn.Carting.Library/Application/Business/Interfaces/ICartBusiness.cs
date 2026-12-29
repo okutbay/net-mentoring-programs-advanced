@@ -1,6 +1,6 @@
-﻿using ShopOn.Carting.Library.Models;
+using ShopOn.Carting.Application.Models;
 
-namespace ShopOn.Carting.Library.Business.Interfaces;
+namespace ShopOn.Carting.Application.Business.Interfaces;
 
 public interface ICartBusiness
 {

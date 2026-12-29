@@ -1,7 +1,8 @@
-﻿using ShopOn.Library.Models;
+using ShopOn.Library.Models;
+
 using System.ComponentModel.DataAnnotations;
 
-namespace ShopOn.Carting.Library.Models;
+namespace ShopOn.Carting.Application.Models;
 
 public class CartItemDto : BaseModel
 {

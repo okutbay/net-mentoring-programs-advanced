@@ -1,6 +1,7 @@
-﻿using AutoMapper;
-using ShopOn.Carting.Library.Entities;
-using ShopOn.Carting.Library.Models;
+using AutoMapper;
+
+using ShopOn.Carting.Application.Models;
+using ShopOn.Carting.Domain.Entities;
 
 namespace ShopOn.Carting.Library._3rdParty.AutoMapper;
 
