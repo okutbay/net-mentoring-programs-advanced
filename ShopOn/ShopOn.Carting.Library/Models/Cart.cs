@@ -1,21 +1,20 @@
 using MongoDB.Bson;
 
 using ShopOn.Library.Exceptions;
-using ShopOn.Library.Extensions;
-using ShopOn.Carting.Application.Models;
 
-namespace ShopOn.Carting.Domain.Entities;
-public class Cart
+namespace ShopOn.Carting.Application.Models;
+
+public class CartDto
 {
     public string CartId { get; set; }
-    public List<CartItem> Items { get; set; } = new();
+    public List<CartItemDto> Items { get; set; } = new();
 
-    public Cart(string cartId)
+    public CartDto(string cartId)
     {
         CartId = cartId;
     }
 
-    public CartItem? FindItem(int productId) =>
+    public CartItemDto? FindItem(int productId) =>
         Items.FirstOrDefault(i => i.ProductId == productId);
 
     public void AddOrUpdateItem(CartItemDto dto, int maxQuantity)
@@ -30,9 +29,9 @@ public class Cart
         }
         else
         {
-            var newItem = new CartItem
+            var newItem = new CartItemDto
             {
-                Id = ObjectId.Empty, // it will be assigned later
+                Id = ObjectId.Empty.ToString(), // it will be assigned later
                 ExtGuid = dto.ExtGuid,
                 CartId = CartId,
                 ProductId = dto.ProductId,

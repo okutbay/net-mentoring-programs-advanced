@@ -1,5 +1,5 @@
 using Serilog;
-using ShopOn.Carting.Library._3rdParty.AutoMapper;
+using ShopOn.Carting.Infrastructure._3rdParty.AutoMapper;
 using ShopOn.Carting.Service.Extensions;
 using ShopOn.Carting.Service.Middleware;
 using ShopOn.Library.Providers;

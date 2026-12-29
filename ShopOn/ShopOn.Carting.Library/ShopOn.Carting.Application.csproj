@@ -13,6 +13,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <ProjectReference Include="..\ShopOn.Carting.Domain\ShopOn.Carting.Domain.csproj" />
 	  <ProjectReference Include="..\ShopOn.Library\ShopOn.Library.csproj" />
 	</ItemGroup>
 

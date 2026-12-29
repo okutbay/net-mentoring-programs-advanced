@@ -4,10 +4,10 @@ using ShopOn.Library.Data.Interfaces;
 using ShopOn.Library.Exceptions;
 using ShopOn.Library.Providers.Interfaces;
 using System.ComponentModel.DataAnnotations;
-using ShopOn.Carting.Domain.Entities;
 using ShopOn.Carting.Application.Models;
 using ShopOn.Carting.Application.Business.Interfaces;
 using ShopOn.Carting.Application.Constants;
+using ShopOn.Carting.Domain.Entities;
 
 namespace ShopOn.Carting.Application.Business;
 
@@ -47,12 +47,8 @@ public class CartBusiness(IRepository<CartItem> repository,
             x => x.CartId == cartItemToAdd.CartId && x.ProductId == cartItemToAdd.ProductId,
             token: token);
 
-        if (existingCartItem is null)
-            throw new EntityNotFoundException($"Cart item {cartItemToAdd.Name} ({cartItemToAdd.ExtGuid}) is not found");
-
         if (existingCartItem != null)
         {
-            // Update quantity (enforce max quantity if needed)
             int newQuantity = existingCartItem.Quantity + cartItemToAdd.Quantity;
             if (newQuantity > Common.Cart.MaxAllowedProductQuantity)
                 throw new OperationNotAvailableException($"Cannot add more than {Common.Cart.MaxAllowedProductQuantity} units of a product to the cart.");
@@ -62,10 +58,17 @@ public class CartBusiness(IRepository<CartItem> repository,
         }
         else
         {
-            // Add as new cart item
-            CartItem dbCartItem = mapper.Map<CartItem>(cartItemToAdd);
-            dbCartItem.Id = ObjectId.GenerateNewId();
-            dbCartItem.ExtGuid = guidProvider.GetGuid().ToString();
+            var dbCartItem = new CartItem
+            {
+                Id = ObjectId.GenerateNewId(),
+                ExtGuid = guidProvider.GetGuid().ToString(),
+                CartId = cartItemToAdd.CartId,
+                ProductId = cartItemToAdd.ProductId,
+                Name = cartItemToAdd.Name,
+                Image = cartItemToAdd.Image,
+                Price = cartItemToAdd.Price,
+                Quantity = cartItemToAdd.Quantity
+            };
             await repository.Add(dbCartItem, token);
         }
 
@@ -92,27 +95,34 @@ public class CartBusiness(IRepository<CartItem> repository,
         ValidateCartItemDto(cartItemToAdd);
         ValidateCartId(cartItemToAdd.CartId);
 
-        // Load all items for the cart
         var cartItems = await repository.GetAll(x => x.CartId == cartItemToAdd.CartId, token: token);
-        var cart = new Cart(cartItemToAdd.CartId) { Items = cartItems.ToList() };
+        var existingItem = cartItems.FirstOrDefault(x => x.ProductId == cartItemToAdd.ProductId);
 
-        // Add or update item using domain logic
-        cart.AddOrUpdateItem(cartItemToAdd, Common.Cart.MaxAllowedProductQuantity);
-
-        // Persist changes
-        foreach (var item in cart.Items)
+        if (existingItem != null)
         {
-            if (item.Id == ObjectId.Empty)
-            {
-                item.Id = ObjectId.GenerateNewId();
-                item.ExtGuid = guidProvider.GetGuid().ToString();
-                await repository.Add(item, token);
-            }
-            else
-            {
-                repository.Update(item);
-            }
+            int newQuantity = existingItem.Quantity + cartItemToAdd.Quantity;
+            if (newQuantity > Common.Cart.MaxAllowedProductQuantity)
+                throw new OperationNotAvailableException($"Cannot add more than {Common.Cart.MaxAllowedProductQuantity} units of a product to the cart.");
+
+            existingItem.Quantity = newQuantity;
+            repository.Update(existingItem);
         }
+        else
+        {
+            var dbCartItem = new CartItem
+            {
+                Id = ObjectId.GenerateNewId(),
+                ExtGuid = guidProvider.GetGuid().ToString(),
+                CartId = cartItemToAdd.CartId,
+                ProductId = cartItemToAdd.ProductId,
+                Name = cartItemToAdd.Name,
+                Image = cartItemToAdd.Image,
+                Price = cartItemToAdd.Price,
+                Quantity = cartItemToAdd.Quantity
+            };
+            await repository.Add(dbCartItem, token);
+        }
+
         await repository.SaveChanges(token);
     }
 
@@ -121,23 +131,16 @@ public class CartBusiness(IRepository<CartItem> repository,
         ValidateCartId(cartId);
 
         var cartItems = await repository.GetAll(x => x.CartId == cartId, token: token);
-        var cart = new Cart(cartId) { Items = cartItems.ToList() };
-
-        if (cart == null)
-        {
-            throw new EntityNotFoundException($"item ({id}) is not found");
-        }
-
-        cart.RemoveItem(id);
-
-        // Remove from repository
         var itemToRemove = cartItems.FirstOrDefault(i => i.ExtGuid == id);
-        if (itemToRemove != null)
-        {
-            repository.Delete(itemToRemove);
-            await repository.SaveChanges(token);
-        }      
+        if (itemToRemove == null)
+            throw new EntityNotFoundException($"item ({id}) is not found");
+
+        repository.Delete(itemToRemove);
+        await repository.SaveChanges(token);
     }
+
+
+
 
     private void ValidateCartItemDto(CartItemDto dto)
     {

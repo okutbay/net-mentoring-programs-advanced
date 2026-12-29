@@ -1,9 +1,8 @@
 using AutoMapper;
-
 using ShopOn.Carting.Application.Models;
 using ShopOn.Carting.Domain.Entities;
 
-namespace ShopOn.Carting.Library._3rdParty.AutoMapper;
+namespace ShopOn.Carting.Infrastructure._3rdParty.AutoMapper;
 
 public class MappingProfile : Profile
 {

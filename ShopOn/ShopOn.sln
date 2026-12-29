@@ -11,7 +11,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Carting", "Carting", "{21F4
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Catalog", "Catalog", "{85C1C417-AC0A-412B-A2D9-8667B94BC343}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShopOn.Carting", "ShopOn.Carting.Library\ShopOn.Carting.csproj", "{9143747B-3097-44B3-BDF2-A5727F4B7BB1}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShopOn.Carting.Application", "ShopOn.Carting.Library\ShopOn.Carting.Application.csproj", "{9143747B-3097-44B3-BDF2-A5727F4B7BB1}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShopOn.Catalog.Library", "ShopOn.Catalog.Library\ShopOn.Catalog.Library.csproj", "{1BA78EE2-8480-4F47-B42A-21C8EBC46F5E}"
 EndProject
@@ -30,6 +30,10 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IdentityServer", "IdentityServer\IdentityServer.csproj", "{33B341C1-91A6-4B30-8667-4A1DDCBB731F}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IdentityServer.Client", "IdentityServer.Client\IdentityServer.Client.csproj", "{19B99BBA-C181-4853-BB88-548A05B1F1FD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShopOn.Carting.Domain", "ShopOn.Carting.Domain\ShopOn.Carting.Domain.csproj", "{A7535705-EA49-434E-B70C-99774B9A015F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShopOn.Carting.Infrastructure", "ShopOn.Carting.Infrastructure\ShopOn.Carting.Infrastructure.csproj", "{2BE804E4-C718-46A3-B857-79FA9C1BD892}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -83,6 +87,14 @@ Global
 		{19B99BBA-C181-4853-BB88-548A05B1F1FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{19B99BBA-C181-4853-BB88-548A05B1F1FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{19B99BBA-C181-4853-BB88-548A05B1F1FD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A7535705-EA49-434E-B70C-99774B9A015F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A7535705-EA49-434E-B70C-99774B9A015F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A7535705-EA49-434E-B70C-99774B9A015F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A7535705-EA49-434E-B70C-99774B9A015F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2BE804E4-C718-46A3-B857-79FA9C1BD892}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2BE804E4-C718-46A3-B857-79FA9C1BD892}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2BE804E4-C718-46A3-B857-79FA9C1BD892}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2BE804E4-C718-46A3-B857-79FA9C1BD892}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -99,6 +111,8 @@ Global
 		{B2007CAA-7F2B-44D1-8B8A-3B86CC145A02} = {21F4EF0F-9B2A-491A-A746-3E252CDF8249}
 		{33B341C1-91A6-4B30-8667-4A1DDCBB731F} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{19B99BBA-C181-4853-BB88-548A05B1F1FD} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{A7535705-EA49-434E-B70C-99774B9A015F} = {21F4EF0F-9B2A-491A-A746-3E252CDF8249}
+		{2BE804E4-C718-46A3-B857-79FA9C1BD892} = {21F4EF0F-9B2A-491A-A746-3E252CDF8249}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {D0422E80-A3F5-47BC-BBD3-C4C1EB923A47}

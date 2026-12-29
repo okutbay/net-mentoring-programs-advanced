@@ -1,7 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-
 using MongoDB.EntityFrameworkCore.Extensions;
-
 using ShopOn.Carting.Domain.Entities;
 
 namespace ShopOn.Carting.Infrastructure.Data;
